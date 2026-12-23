@@ -1,0 +1,67 @@
+@use "sass:math";
+
+// kouto-swiss rem(): converts px (or unitless) to rem, rounded to 3
+// decimals with round-half-up — matches the old build output exactly
+// (e.g. rem(17px) -> 1.063rem).
+@function rem($n) {
+  // math.unit() returns "" for unitless numbers; note that "" is truthy in
+  // SCSS, so compare explicitly rather than using `not`.
+  @if math.unit($n) == "" {
+    $n: $n * 1px;
+  }
+
+  @return math.div(math.round(math.div($n, 16px) * 1000), 1000) * 1rem;
+}
+
+// kouto-swiss mainFont()
+@mixin main-font($weight: 800) {
+  font-family: "Open Sans", sans-serif;
+  font-weight: $weight;
+  font-style: normal;
+}
+
+// src/styl/_icons.styl size()
+@mixin size($w: 30, $h: 30) {
+  width: $w * 1px;
+  height: $h * 1px;
+}
+
+// rupture +above() / +below()
+@mixin above($bp) {
+  @media only screen and (min-width: $bp) {
+    @content;
+  }
+}
+
+@mixin below($bp) {
+  @media only screen and (max-width: $bp) {
+    @content;
+  }
+}
+
+// jeet center(): centered max-width block with clearfix
+@mixin center($max-width, $pad: 0) {
+  width: auto;
+  max-width: $max-width;
+  float: none;
+  display: block;
+  margin-right: auto;
+  margin-left: auto;
+  padding-left: $pad;
+  padding-right: $pad;
+
+  &::after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+}
+
+// jeet cf() clearfix
+@mixin cf {
+  &::after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+}

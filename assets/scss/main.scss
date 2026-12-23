@@ -1,0 +1,16 @@
+// ithinuel.me — main stylesheet
+//
+// Ported from the old Stylus pipeline (src/styl/). Import order mirrors the
+// original main.styl so the cascade is unchanged. The dead `_postlist` and
+// `_author` partials (no template references their selectors) were dropped.
+@use "normalize";
+@use "typo";
+@use "animations";
+@use "icons";
+@use "header";
+@use "menu";
+@use "search";
+@use "elements";
+@use "post";
+@use "highlight";
+@use "footer";

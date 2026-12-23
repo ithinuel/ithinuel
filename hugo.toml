@@ -1,0 +1,86 @@
+# Site settings
+baseURL = "https://ithinuel.me/"
+locale = "en-gb"
+title = "Yet Another Embedded Software Developer"
+
+# No /posts/ section index (the old site had none either).
+# Note: Hugo also generates individual taxonomy term pages (/tags/rust/,
+# /series/embedded-rust/, ...). These are additive and useful; the old
+# /tags/ and /series/ pages keep their URLs and layout via the terms templates.
+disableKinds = ["section"]
+
+# Taxonomies: tags drive /tags/, series drives /series/
+# (categories stay plain front matter, as on the old Jekyll site)
+[taxonomies]
+  tag = "tags"
+  series = "series"
+
+# Keep the old Jekyll `/:title/` permalinks (filename-based slug)
+[permalinks]
+  posts = "/:slug/"
+
+[outputs]
+  home = ["HTML", "RSS", "JSON"]
+  page = ["HTML"]
+  taxonomy = ["HTML"]
+
+# Keep /feed.xml and /search.json at their historical URLs
+[outputFormats]
+  [outputFormats.RSS]
+    mediaType = "application/rss+xml"
+    baseName = "feed"
+    notAlternative = true
+  [outputFormats.JSON]
+    mediaType = "application/json"
+    baseName = "search"
+    notAlternative = true
+
+[params]
+  description = "A blog about Embedded systems, software and some other stuffs ..."
+  username = "ithinuel"
+  gravatar = "https://s.gravatar.com/avatar/9b7e4822b5df521ad7f4aad97bc2f417?s=512"
+  email = "wilfried.chauveau@ithinuel.me"
+  twitter_username = "ithinuel"
+  github_username = "ithinuel"
+  linkedin_username = "wilfried-chauveau"
+  # Default social-sharing image (the old /assets/img/blog-image.png never existed)
+  defaultImage = "/assets/img/rust-logo-256x256.png"
+
+# Navigation menu
+[[params.links]]
+  title = "home"
+  url = "/"
+[[params.links]]
+  title = "series"
+  url = "/series/"
+[[params.links]]
+  title = "tags"
+  url = "/tags/"
+
+# Projects shown on the home page (first three)
+[[params.projects]]
+  name = "wilskeeb"
+  url = "https://github.com/ithinuel/wilskeeb"
+[[params.projects]]
+  name = "rusty-printer"
+  url = "https://github.com/ithinuel/rusty-printer"
+[[params.projects]]
+  name = "mqttsn-packet"
+  url = "https://github.com/ithinuel/mqttsn-packet"
+[[params.projects]]
+  name = "mbed-os"
+  url = "https://github.com/armmbed/mbed-os"
+[[params.projects]]
+  name = "elib"
+  url = "https://github.com/ithinuel/elib"
+[[params.projects]]
+  name = "silica"
+  url = "https://github.com/ithinuel/silica"
+[markup.highlight]
+  # Emit Pygments-style CSS classes instead of inline styles so the ported
+  # Darkly theme (assets/scss/_highlight.scss) themes code blocks.
+  noClasses = false
+  codeFences = true
+  guessSyntax = false
+  lineNos = false
+  tabWidth = 4

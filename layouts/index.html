@@ -1,0 +1,29 @@
+{{ define "main" }}
+<section class="content">
+    <div class="person">
+        <img src="{{ site.Params.gravatar }}" alt="{{ site.Params.username }}">
+    </div>
+    <h1>
+        <span class="site-title">[{{ site.Params.username }}]</span>
+    </h1>
+    <div class="icons-home">
+        <a aria-label="Send email" href="mailto:{{ site.Params.email }}"><svg class="icon icon-email"><use xlink:href="#icon-email"></use></svg></a>
+        <a aria-label="My Twitter" target="_blank" href="https://twitter.com/{{ site.Params.twitter_username }}"><svg class="icon icon-twitter"><use xlink:href="#icon-twitter"></use></svg></a>
+        <a aria-label="My Linkedin" target="_blank" href="https://linkedin.com/in/{{ site.Params.linkedin_username }}"><svg class="icon icon-linkedin"><use xlink:href="#icon-linkedin"></use></svg></a>
+        <a aria-label="My Github" target="_blank" href="https://github.com/{{ site.Params.github_username }}"><svg class="icon icon-github-alt"><use xlink:href="#icon-github-alt"></use></svg></a>
+        <a aria-label="Use the RSS to get updated" target="_blank" href="{{ "feed.xml" | absURL }}"><svg class="icon icon-rss"><use xlink:href="#icon-rss"></use></svg></a>
+    </div>
+    <ul class="recent">
+        <p>Recent posts:</p>
+        {{ range first 5 (where site.RegularPages "Section" "posts") }}
+        <li><a href="{{ .RelPermalink }}"><h2 class="post-title" itemprop="name">{{ .Title }}<span class="when">{{ .Date.Format "02 Jan 2006" }}</span></h2></a></li>
+        {{ end }}
+    </ul>
+    <ul class="recent">
+        <p>Recent projects:</p>
+        {{ range first 3 site.Params.projects }}
+        <li><a href="{{ .url }}"><h2 class="post-title" itemprop="name">{{ .name }}</h2></a></li>
+        {{ end }}
+    </ul>
+</section>
+{{ end }}

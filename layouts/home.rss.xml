@@ -1,0 +1,28 @@
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{ "<?xml version=\"1.0\" encoding=\"UTF-8\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ site.Title }}</title>
+    <description>{{ site.Params.description }}</description>
+    <link>{{ site.BaseURL }}</link>
+    <atom:link href="{{ "feed.xml" | absURL }}" rel="self" type="application/rss+xml"/>
+    <pubDate>{{ now.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+    <lastBuildDate>{{ now.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
+    <generator>Hugo {{ hugo.Version }}</generator>
+    {{- range $post := first 10 $posts }}
+    <item>
+      <title>{{ $post.Title }}</title>
+      <description>{{ $post.Summary | plainify | htmlUnescape | htmlEscape }}</description>
+      <pubDate>{{ $post.Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      <link>{{ $post.Permalink }}</link>
+      <guid isPermaLink="true">{{ $post.Permalink }}</guid>
+      {{- range $post.Params.tags }}
+      <category>{{ . }}</category>
+      {{- end }}
+      {{- with $post.Params.categories }}
+      <category>{{ . }}</category>
+      {{- end }}
+    </item>
+    {{- end }}
+  </channel>
+</rss>

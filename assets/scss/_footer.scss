@@ -1,0 +1,16 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+footer {
+  background: $main;
+  padding: rem(25px) 0;
+  margin-top: 50px;
+  clear: both;
+
+  p {
+    @include main-font(300);
+    color: $sec;
+    text-align: center;
+    margin: 0;
+  }
+}

@@ -1,0 +1,219 @@
+@use "sass:color";
+@use "variables" as *;
+@use "mixins" as *;
+
+// The old build shared a "$profile" placeholder between the home <section>
+// and the sidebar <aside> via Stylus @extend, which emitted grouped, deduped
+// selectors. Reproduced here as explicit grouped selectors (same output, no
+// plugin). The second (duplicate) copy of this block that the old Stylus
+// import graph produced is intentionally emitted only once.
+body.default {
+  background: $main;
+}
+
+// --- $profile (shared by .default > section and aside) ---
+.default > section li,
+aside li {
+  margin: 0;
+  list-style-type: none;
+}
+
+@media screen and (max-height: 580px) {
+  .default > section .person,
+  aside .person {
+    display: none;
+  }
+}
+
+.default > section .person img,
+aside .person img {
+  @include size(130, 130);
+  border-radius: 100%;
+}
+
+.default > section .recent,
+aside .recent {
+  width: auto;
+  max-width: 450px;
+  float: none;
+  display: block;
+  margin-right: auto;
+  margin-left: auto;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+@media only screen and (max-width: 320px) {
+  .default > section .recent:last-child,
+  aside .recent:last-child {
+    display: none;
+  }
+}
+
+.default > section .recent::after,
+aside .recent::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.default > section .recent p,
+aside .recent p {
+  text-align: left;
+  color: white;
+}
+
+.default > section .recent a,
+aside .recent a {
+  text-decoration: none;
+
+  h2 {
+    text-align: left;
+    overflow: hidden;
+    margin: 0;
+    font-weight: 300;
+    font-size: rem(17px);
+    border-bottom: 1px solid color.scale($background1, $lightness: 80%);
+
+    &:hover {
+      background: rgba(color.scale($background1, $lightness: 85%), 0.4);
+    }
+
+    .when {
+      float: right;
+      color: grey;
+    }
+  }
+}
+
+.default > section h1,
+aside h1,
+.default > section h2,
+aside h2 {
+  color: $sec;
+  text-align: center;
+}
+
+@media screen and (max-height: 580px) and (max-width: 350px) {
+  .default > section h1,
+  aside h1 {
+    margin-top: 60px;
+  }
+}
+
+.default > section .site-title,
+aside .site-title {
+  font-size: rem(30px);
+  line-height: 1;
+  display: block;
+  letter-spacing: 9px;
+  padding-left: 9px; // letter-spacing adds space after each character
+
+  @include above($cut) {
+    letter-spacing: 16px;
+    padding-left: 16px; // letter-spacing adds space after each character
+    margin-bottom: 0;
+    font-size: rem(20px);
+  }
+}
+
+.default > section .site-description,
+aside .site-description {
+  font-size: rem(20px);
+  display: block;
+  margin: rem(30px) 0;
+
+  @include above($cut) {
+    font-size: rem(10px);
+  }
+}
+
+// --- home page section ---
+.default > section {
+  &.content {
+    width: 95%;
+
+    @media screen and (max-height: 580px) {
+      // jeet align(horizontal)
+      position: absolute;
+      transform-style: preserve-3d;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    @media screen and (min-height: 580px) {
+      // jeet align(both)
+      position: absolute;
+      transform-style: preserve-3d;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    text-align: center;
+  }
+
+  .icons-home {
+    text-align: center;
+
+    a {
+      display: inline-block;
+      padding: rem(15px);
+      margin: rem(2px);
+      border-radius: 50%;
+      border: rem(2px) solid $sec;
+      line-height: 0;
+      transition: all 0.7s;
+
+      .icon {
+        fill: $sec;
+        @include size(18, 18);
+
+        @include above($cut) {
+          @include size();
+        }
+      }
+
+      &:hover {
+        background: $sec;
+
+        .icon {
+          fill: $main;
+        }
+      }
+    }
+  }
+}
+
+// --- header post ---
+.header-post {
+  background: $background1;
+  height: 62px;
+
+  > h2 {
+    margin: 0;
+    padding-top: 15px;
+    text-align: center;
+    color: $sec;
+  }
+}
+
+// --- header page ---
+.header-page {
+  background: $background1;
+  height: 62px;
+
+  > h1 {
+    text-align: center;
+    text-transform: uppercase;
+    font-size: rem(30px);
+    margin: 0 0 30px;
+    padding-top: 10px;
+    color: $sec;
+    font-weight: 300;
+
+    @include above($cut) {
+      font-size: rem(30px);
+    }
+  }
+}

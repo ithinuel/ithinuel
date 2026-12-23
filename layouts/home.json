@@ -1,0 +1,12 @@
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+[
+{{- range $i, $p := $posts }}
+  {
+    "title": {{ $p.Title | jsonify }},
+    "category": {{ $p.Params.categories | jsonify }},
+    "tags": {{ $p.Params.tags | jsonify }},
+    "url": {{ $p.RelPermalink | jsonify }},
+    "date": {{ $p.Date.Format "02 Jan 2006" | jsonify }}
+  }{{ if ne $i (sub (len $posts) 1) }},{{ end }}
+{{- end }}
+]

@@ -1,0 +1,11 @@
+{{ define "main" }}
+<section class="post" itemscope itemtype="http://schema.org/WebPage">
+    <article role="article" id="scroll" class="post-content" role="main" itemprop="mainContentOfPage">
+        <h1>Series</h1>
+        {{ range $name, $term := site.Taxonomies.series }}
+        <span class="tag-title">{{ $term.Page.Title }}</span>
+        {{ partial "post-list.html" $term.Pages }}
+        {{ end }}
+    </article>
+</section>
+{{ end }}

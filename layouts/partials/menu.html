@@ -1,0 +1,44 @@
+<aside id="sidebar">
+    <nav id="navigation" class="content">
+        <div class="person">
+            <img src="{{ site.Params.gravatar }}" alt="{{ site.Params.username }}">
+        </div>
+        <h1>
+            <span class="site-title">[{{ site.Params.username }}]</span>
+        </h1>
+        <div class="icons-home">
+            <a aria-label="Send email" href="mailto:{{ site.Params.email }}"><svg class="icon icon-email"><use xlink:href="#icon-email"></use></svg></a>
+            <a aria-label="My Twitter" target="_blank" href="https://twitter.com/{{ site.Params.twitter_username }}"><svg class="icon icon-twitter"><use xlink:href="#icon-twitter"></use></svg></a>
+            <a aria-label="My Linkedin" target="_blank" href="https://linkedin.com/in/{{ site.Params.linkedin_username }}"><svg class="icon icon-linkedin"><use xlink:href="#icon-linkedin"></use></svg></a>
+            <a aria-label="My Github" target="_blank" href="https://github.com/{{ site.Params.github_username }}"><svg class="icon icon-github-alt"><use xlink:href="#icon-github-alt"></use></svg></a>
+            <a aria-label="Use the RSS to get updated" target="_blank" href="{{ "feed.xml" | absURL }}"><svg class="icon icon-rss"><use xlink:href="#icon-rss"></use></svg></a>
+        </div>
+        {{ $links := site.Params.links }}
+        <p>Navigation :</p>
+        <ul>
+            {{ range $i, $link := $links }}
+            <li><span class="counter-menu">{{ add $i 1 }}</span><svg viewBox="0 0 50 50" class="icon-arrow-menu"><use xlink:href="#icon-right-arrow"></use></svg><a href="{{ $link.url }}">&nbsp;{{ $link.title }}&nbsp;</a></li>
+            {{ end }}
+        </ul>
+        <p>Recent posts :</p>
+        <ul>
+            {{ range $i, $post := first 5 (where site.RegularPages "Section" "posts") }}
+            <li>
+                <span class="counter-menu">{{ add (len $links) $i 1 }}</span>
+                <svg viewBox="0 0 50 50" class="icon-arrow-menu">
+                    <use xlink:href="#icon-right-arrow"></use>
+                </svg>
+                <a class="tooltip" href="{{ $post.RelPermalink }}">
+                    &nbsp;{{ $post.Title }}&nbsp;
+                </a>
+            </li>
+            {{ end }}
+        </ul>
+        <p>See also :</p>
+        <ul>
+            <li><span class="counter-menu">g</span><svg viewBox="0 0 50 50" class="icon-arrow-menu"><use xlink:href="#icon-right-arrow"></use></svg><a id="github" target="_blank" href="http://github.com/{{ site.Params.github_username }}">github</a></li>
+            <li><span class="counter-menu">s</span><svg viewBox="0 0 50 50" class="icon-arrow-menu"><use xlink:href="#icon-right-arrow"></use></svg><a id="menu-search">search</a></li>
+            <li><span class="counter-menu">t</span><svg viewBox="0 0 50 50" class="icon-arrow-menu"><use xlink:href="#icon-right-arrow"></use></svg><a id="twitter" target="_blank" href="http://twitter.com/{{ site.Params.twitter_username }}">twitter</a></li>
+        </ul>
+    </nav>
+</aside>

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+    {{ partial "head.html" . }}
+    <body class="{{ if .IsHome }}default{{ else }}post{{ end }}">
+        {{ partial "svg-icons.html" . }}
+        <header class="{{ if .IsHome }}header-site{{ else }}header-post{{ end }}" role="banner">
+            {{ partial "header.html" . }}
+        </header>
+        {{ partial "menu.html" . }}
+        {{ block "main" . }}{{ end }}
+        {{ partial "scripts.html" . }}
+    </body>
+</html>

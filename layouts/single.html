@@ -1,0 +1,17 @@
+{{ define "main" }}
+<section class="post" itemscope itemtype="http://schema.org/BlogPosting">
+    {{ with .Date }}
+    <div class="time">
+        <time itemprop="datePublished" datetime="{{ .Format "2006-01-02T15:04:05Z07:00" }}">{{ .Format "02 Jan 2006" }}</time>
+    </div>
+    {{ end }}
+    <h1 class="post-title" itemprop="name">{{ .Title }}</h1>
+
+    <article role="article" id="scroll" class="post-content" itemprop="articleBody">
+        {{ .Content }}
+    </article>
+
+    {{ partial "share.html" . }}
+    {{ partial "footer.html" . }}
+</section>
+{{ end }}

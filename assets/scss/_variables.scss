@@ -1,0 +1,37 @@
+// Palette — ported from src/styl/_variables.styl.
+//
+// Stylus lighten()/darken() move HSL lightness proportionally toward
+// white/black, which Dart Sass reproduces with color.scale($lightness: ±amount).
+// This matches every color in the old compiled assets/css/main.css to within
+// 1/255 (the odd rounding boundary on $hover, where the true value sits exactly
+// on .5 and the two compilers round differently — visually identical).
+@use "sass:color";
+
+$background1: #17002f;
+$background2: #2f2f33;
+
+$foreground1: #f2f2f2;
+$foreground2: color.scale($background1, $lightness: 70%);
+
+$text1: #ffffff;
+$text2: #333333;
+
+$main: $background1;
+$main-hover: color.scale($main, $lightness: 95%);
+
+$hover: color.scale($main, $lightness: -50%);
+
+// title & icons
+$sec: $text1;
+
+$texts: $text2;
+$light-gray: $foreground1;
+$black-base: $background2;
+// menu short cuts
+$main-light: $foreground2;
+
+// Resolution
+$cut: 37.5rem;
+$menu: 347px;
+$content-width: 1000px;
+$post-width: $content-width;

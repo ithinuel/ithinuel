@@ -1,0 +1,64 @@
+name: Deploy Hugo site to GitHub Pages
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+# Required for deployment to GitHub Pages via the official actions.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow one concurrent deployment; let in-progress runs finish.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Keep this in sync with the Hugo provided by the nix flake
+      # (nixos-26.11 -> Hugo 0.170.0) so local and CI builds match.
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: "0.170.0"
+          extended: true
+
+      # Hugo compiles SCSS through an external `dart-sass` executable.
+      # Match the flake's dart-sass (nixos-26.11 -> 1.108.2).
+      - name: Setup Dart Sass
+        run: |
+          curl -sSL -o dart-sass.tar.gz "https://github.com/sass/dart-sass/releases/download/1.108.2/dart-sass-1.108.2-linux-x64.tar.gz"
+          tar xzf dart-sass.tar.gz
+          # The release ships the compiler as `sass`; Hugo invokes it as `dart-sass`.
+          ln -s sass dart-sass/dart-sass
+          echo "$PWD/dart-sass" >> "$GITHUB_PATH"
+
+      - name: Build with Hugo
+        run: hugo --minify
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

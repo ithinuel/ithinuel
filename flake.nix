@@ -2,7 +2,7 @@
   description = "Flake configuration for my systems";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-24.11";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     utils.url = "github:numtide/flake-utils";
     git-hooks.url = "github:cachix/git-hooks.nix";
 
@@ -24,6 +24,13 @@
               convco.enable = true;
               gitlint.enable = true;
               markdownlint.enable = true;
+              # nixos-26.05 removed `nodePackages`, which git-hooks.nix's
+              # markdownlint hook defaults to; point it at the top-level package.
+              markdownlint.package = pkgs.markdownlint-cli;
+              # The posts predate this hook and were never reformatted to
+              # satisfy it (long lines, list spacing, …); they are frozen
+              # content, so keep the hook off them.
+              markdownlint.excludes = [ "^content/" ];
               markdownlint.settings.configuration = {
                 MD013 = {
                   line_length = 100;
@@ -36,9 +43,8 @@
         devShells.default = pkgs.mkShell {
           inherit (checks.pre-commit-check) shellHook;
           buildInputs = checks.pre-commit-check.enabledPackages ++ [
-            (pkgs.jekyll.override { withOptionalDependencies = true; })
-            pkgs.nodejs_23
-            pkgs.nodePackages.gulp-cli
+            pkgs.hugo
+            pkgs.dart-sass
           ];
         };
       }))

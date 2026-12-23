@@ -1,0 +1,15 @@
+@use "variables" as *;
+@use "mixins" as *;
+
+// The old `.down` rule (a scroll-down arrow) is unused by any template and
+// was dropped.
+
+.icon-arrow-menu {
+  vertical-align: bottom;
+  @include size(18, 15);
+  color: $sec;
+}
+
+#heart {
+  color: #e41515;
+}
