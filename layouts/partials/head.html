@@ -6,14 +6,7 @@
     <title>{{ if .IsHome }}{{ site.Title }}{{ else if .Title }}{{ .Title }}{{ else }}{{ site.Title }}{{ end }}</title>
     <meta name="description" content="{{ if .Params.description }}{{ .Params.description | plainify | truncate 160 }}{{ else }}{{ site.Params.description }}{{ end }}">
 
-    <!-- Social: Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:site" content="@{{ site.Params.twitter_username }}">
-    <meta name="twitter:title" content="{{ if .IsHome }}{{ site.Title }}{{ else if .Title }}{{ .Title }}{{ else }}{{ site.Title }}{{ end }}">
-    <meta name="twitter:description" content="{{ if .Params.description }}{{ .Params.description | plainify | truncate 160 }}{{ else }}{{ site.Params.description }}{{ end }}">
-    <meta property="twitter:image" content="{{ if .Params.image }}{{ .Params.image | absURL }}{{ else }}{{ site.Params.defaultImage | absURL }}{{ end }}">
-
-    <!-- Social: Facebook / Open Graph -->
+    <!-- Social: Open Graph (also used by Mastodon for link previews) -->
     <meta property="og:url" content="{{ .Permalink }}">
     <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else if .Title }}{{ .Title }}{{ else }}{{ site.Title }}{{ end }}">
     <meta property="og:image" content="{{ if .Params.image }}{{ .Params.image | absURL }}{{ else }}{{ site.Params.defaultImage | absURL }}{{ end }}">

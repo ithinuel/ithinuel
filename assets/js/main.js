@@ -156,9 +156,6 @@ document.addEventListener("DOMContentLoaded", () => {
         if (github) github.click();
       } else if (e.code === "KeyS") {
         if (menuSearch) menuSearch.click();
-      } else if (e.code === "KeyT") {
-        const twitter = document.getElementById("twitter");
-        if (twitter) twitter.click();
       }
       e.preventDefault();
       return;
